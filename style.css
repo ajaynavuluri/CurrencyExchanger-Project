@@ -1,0 +1,186 @@
+/* --- Global Styles and Typography --- */
+body {
+    /* Use Poppins font imported in HTML */
+    font-family: 'Poppins', sans-serif; 
+    color: #2c3e50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    
+    /* Background Image Styling */
+    /* Use a high-quality, abstract image suggesting global network/finance */
+    background-image: url('https://images.unsplash.com/photo-1543286386-7123956e100f?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* --- Main Container (The Frosted Card) --- */
+.container {
+    background: rgba(255, 255, 255, 0.95); /* Semi-transparent white */
+    padding: 40px;
+    border-radius: 25px;
+    /* Soft Neumorphism/Shadow effect */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); 
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    backdrop-filter: blur(5px); /* Optional: Adds a cool frosted glass effect */
+    transition: transform 0.3s ease-in-out;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+h1 {
+    color: #3498db; /* A professional blue */
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: 700;
+}
+
+/* --- Input and Select Styling --- */
+.amount-input, .select-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #34495e;
+    font-size: 1.1em;
+}
+
+input[type="number"], select {
+    width: 100%;
+    padding: 15px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 16px;
+    background-color: #ecf0f1; /* Light gray input field */
+    box-shadow: inset 2px 2px 5px #bdc3c7, inset -2px -2px 5px #ffffff;
+    transition: box-shadow 0.3s;
+}
+
+input[type="number"]:focus, select:focus {
+    box-shadow: 0 0 0 3px #3498db; /* Blue focus ring */
+    outline: none;
+}
+
+/* --- Currency Selectors Layout --- */
+.currency-selectors {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.select-group {
+    flex: 1;
+    margin: 0 15px;
+}
+
+/* --- Swap Button Styling --- */
+#swapButton {
+    background-color: #3498db;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#swapButton:hover {
+    background-color: #2980b9;
+    transform: rotate(360deg) scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Convert Button Styling (Primary Action) --- */
+#convertButton {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #2ecc71, #27ae60); /* Green gradient */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+#convertButton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(46, 204, 113, 0.6);
+}
+
+/* --- Result and Error Display --- */
+.result-display {
+    margin-top: 35px;
+    padding: 25px;
+    border-radius: 15px;
+    background-color: #e8f8f5; /* Very light green result box */
+    border: 2px solid #2ecc71;
+}
+
+#conversionResult {
+    font-size: 1.4em;
+    font-weight: 400;
+    margin: 0;
+}
+
+#conversionResult strong {
+    font-weight: 700;
+    color: #3498db;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-weight: 600;
+    min-height: 20px;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+/* --- Media Queries for Responsiveness (Mobile View) --- */
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+
+    .currency-selectors { 
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .select-group {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    #swapButton {
+        margin: 10px 0;
+        width: 45px;
+        height: 45px;
+    }
+}
